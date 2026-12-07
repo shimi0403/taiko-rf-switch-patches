@@ -29,11 +29,11 @@
 0207D184 E003271E
 @stop
 
-// #3 Skip Result CrownPoint / CoinAndExp / Reward Dialogs
+// #3 Skip Result CrownPoint / CoinAndExp / Reward Dialogs (Preserves Reward Apply & Save)
 @enabled
 01DB8F30 20008052C0035FD6
 01DB9170 20008052C0035FD6
-01DB8820 20008052C0035FD6
+01DB8B18 31000014
 @stop
 
 // #4a Title -> SongSelect (SongSelectNormal) [Default Enabled]
@@ -49,7 +49,7 @@
 01B39274 B3660794
 @stop
 
-// #5 Fast Load Patch (Skip Network/Preview/Sub Checks, 0s Fade/Transition Waits, Dedup FullGC, Keep Perf Config 0x20004, Skip Course Voice/Result Chara Waits, Shorten Enso Waits)
+// #5 Fast Load Patch (Skip Network/Preview/Sub Checks, 0s Fade/Transition Waits, Dedup FullGC, Keep Perf Config 0x20004, Skip Course Voice/Result Chara Waits, Shorten Pre-Song Waits)
 @enabled
 03536E20 C0035FD6
 034E0EB0 28008052081C00B91F1800B920008052C0035FD6
@@ -59,7 +59,6 @@
 02287BB0 28008052
 02287EFC 28008052
 022856F4 1F050071
-02288D90 1F790071
 01921AD0 E003271E
 01B77530 C0035FD6
 02284A7C 1F2003D5
@@ -67,7 +66,6 @@
 0228680C 81008052
 01D6F450 60000054
 01D6DDE4 60000054
-02288E78 3F690171
 01CEC67C 1F2003D5
 01D55C68 1F2003D5
 @stop

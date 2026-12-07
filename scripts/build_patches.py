@@ -320,7 +320,7 @@ patches = {
     'skipreward': [
         (0x01DB8F30, RET_TRUE), # UserInformation.CrownPoint -> true
         (0x01DB9170, RET_TRUE), # UserInformation.CoinAndExp -> true
-        (0x01DB8820, RET_TRUE), # UserInformation.Reward     -> true
+        (0x01DB8B18, struct.pack('<I', enc_b(0x01DB8B18, 0x01DB8BDC, link=False))), # UserInformation.Reward: keep ApplyReward + RemoveReserveAll + Save(0), skip dialog window -> return true
     ],
     'title_songselect': [
         (CAVE_TITLE_SONGSELECT, songselect_cave),
@@ -353,8 +353,6 @@ patches = {
         (0x02287EFC, struct.pack('<I', enc_movz32(8, 1))),
         # TNS2.EnsoGameManager$$ProcToExec: wait frame check 5 -> 1 frame
         (0x022856F4, struct.pack('<I', enc_cmp_imm32(8, 1))),
-        # TNS2.EnsoGameManager$$ProcEndWait: FixWaitCount 90 (0x5a) -> 30 (0x1e) frames
-        (0x02288D90, struct.pack('<I', enc_cmp_imm32(8, 0x1e))),
         # TNS2.EnsoResultBase.<WaitStartSeconds>d__54$$MoveNext: WaitForSeconds(0.0f)
         (0x01921AD0, FMOV_S0_WZR),
         # TNS2.Global$$StartFullGarbageCollection: skip 2nd GC.Collect() tail call (keep UnloadUnusedAssets + 1st GC.Collect + WaitForPendingFinalizers)
@@ -369,8 +367,6 @@ patches = {
         (0x01D6F450, struct.pack('<I', enc_b_cond(0x01D6F450, 0, 0x01D6F45C))),
         # TNS2.CourseSelectMulti$$OnWait: skip voice playback wait (state 1 -> immediate ready)
         (0x01D6DDE4, struct.pack('<I', enc_b_cond(0x01D6DDE4, 0, 0x01D6DDF0))),
-        # TNS2.EnsoGame.EnsoGameManager$$ProcEndWait: shorten post-song fixed wait 360 (0x168) -> 90 (0x5a) frames
-        (0x02288E78, struct.pack('<I', enc_cmp_imm32(9, 0x5A))),
         # TNS2.EnsoResult.EnsoSingleResult$$OnProcess: skip character intro anim wait before score process
         (0x01CEC67C, NOP),
         # TNS2.EnsoResult.EnsoDoubleResult$$OnProcess: skip character intro anim wait before score process
@@ -413,7 +409,7 @@ pchtxt = f"""@nsobid-{NSOBID_SHORT}
 {fmt_entries(patches['skipboot'])}
 @stop
 
-// #3 Skip Result CrownPoint / CoinAndExp / Reward Dialogs
+// #3 Skip Result CrownPoint / CoinAndExp / Reward Dialogs (Preserves Reward Apply & Save)
 @enabled
 {fmt_entries(patches['skipreward'])}
 @stop
@@ -429,7 +425,7 @@ pchtxt = f"""@nsobid-{NSOBID_SHORT}
 {fmt_entries(patches['title_training'])}
 @stop
 
-// #5 Fast Load Patch (Skip Network/Preview/Sub Checks, 0s Fade/Transition Waits, Dedup FullGC, Keep Perf Config 0x20004, Skip Course Voice/Result Chara Waits, Shorten Enso Waits)
+// #5 Fast Load Patch (Skip Network/Preview/Sub Checks, 0s Fade/Transition Waits, Dedup FullGC, Keep Perf Config 0x20004, Skip Course Voice/Result Chara Waits, Shorten Pre-Song Waits)
 @enabled
 {fmt_entries(patches['fastload'])}
 @stop
