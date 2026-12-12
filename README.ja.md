@@ -1,5 +1,5 @@
 # shimix-taiko-patch
-**日本語** | [English](README.en.md)
+**日本語** | [English](README.md)
 
 Nintendo Switch 版『太鼓の達人 ドンダフルフェスティバル』向け ExeFS パッチ（`.pchtxt` / `.ips`）とビルドスクリプトです。
 
