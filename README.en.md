@@ -29,17 +29,3 @@ ExeFS patches (`.pchtxt` / `.ips`) and a build script for **Taiko no Tatsujin: R
 
 1. **Atmosphere**: copy the `atmosphere` folder to the SD card root (`.ips` files per Build ID included, applied automatically).
 2. **IPSwitch**: copy the `switch` folder, then in the `.pchtxt` matching your version (`v<version>-<region>-shimix.pchtxt`) toggle sections between `@enabled` / `@disabled` to generate an `.ips`. Note: enable only one of the two title-jump features.
-
-## Rebuilding & tests
-
-```bash
-python scripts/build_patches.py                    # build all variants (--variant JP7,US7 to select)
-python tests/test_patches.py                       # tests
-```
-
-Porting to a new version uses `scripts/find_port.py` (normalized instruction-pattern matching).
-
-## Notes
-
-- These patches target only the variants listed above (an `.ips` with a non-matching Build ID is ignored by Atmosphere).
-- Verified by ARM64 disassembly analysis, but not comprehensively tested on real Switch hardware. Use offline at your own risk.

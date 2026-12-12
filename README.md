@@ -29,17 +29,3 @@ Nintendo Switch 版『太鼓の達人 ドンダフルフェスティバル』向
 
 1. **Atmosphere**: `atmosphere` フォルダを SD カードのルートへコピーします（Build ID 別 `.ips` 同梱、自動適用）。
 2. **IPSwitch**: `switch` フォルダをコピーし、該当バージョンの `v<バージョン>-<地域>-shimix.pchtxt` で `@enabled` / `@disabled` を切り替えて `.ips` を生成します。※ タイトルからの直行先はどちらか一方のみ有効にしてください。
-
-## 再ビルド・テスト
-
-```bash
-python scripts/build_patches.py                    # 全バリアント生成（--variant JP7,US7 等で選択可）
-python tests/test_patches.py                       # テスト
-```
-
-新しいバージョンへの移植には `scripts/find_port.py`（正規化命令列パターン照合）を使います。
-
-## 注意事項
-
-- 対象は上表のバリアント専用です（Build ID が一致しない `.ips` は Atmosphere に無視されます）。
-- ARM64 逆アセンブルで検証していますが、Switch 実機での網羅的検証は未実施です。オフライン環境で自己責任にてご利用ください。
