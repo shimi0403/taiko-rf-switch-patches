@@ -20,8 +20,7 @@ ExeFS patches (`.pchtxt` / `.ips`) and a build script for **Taiko no Tatsujin: R
 - Skips boot screens (logos, warnings, BootMovie, FuriFuri explanation)
 - Skips result reward dialogs (reward granting and saving are preserved)
 - Jump straight from title to the normal song select screen
-- Jump straight from title to the Training Dojo (mutually exclusive with the song select jump)
-- Faster loading & transitions (deduped GC, skipped waits)
+- Faster loading & transitions
 - Fixes 2-player drum SE hard panning (centered)
 - Removes the save-data owned-song filter (shows all songs)
 
