@@ -3,10 +3,6 @@
 
 Nintendo Switch 版『太鼓の達人 ドンダフルフェスティバル』向け ExeFS パッチ（`.pchtxt` / `.ips`）とビルドスクリプトです。
 
-## 関連ツール
-
-- [tja-to-switch-converter](https://github.com/shimi0403/tja-to-switch-converter) — TJA譜面を Nintendo Switch 用バンドル/SDCache 形式へ高速変換するツール（並列処理対応）。自作譜面を Switch 版で遊ぶ際に便利です。
-
 ## 対応バージョン
 
 | バリアント | Title ID | NSO Build ID |
@@ -31,3 +27,7 @@ Nintendo Switch 版『太鼓の達人 ドンダフルフェスティバル』向
 
 1. **Atmosphere**: `atmosphere` フォルダを SD カードのルートへコピーします（Build ID 別 `.ips` 同梱、自動適用）。
 2. **IPSwitch**: `switch` フォルダをコピーし、該当バージョンの `v<バージョン>-<地域>-shimix.pchtxt` で `@enabled` / `@disabled` を切り替えて `.ips` を生成します。※ タイトルからの直行先はどちらか一方のみ有効にしてください。
+
+## 関連ツール
+
+- [tja-to-switch-converter](https://github.com/shimi0403/tja-to-switch-converter) — TJA譜面をDLCとしてSwitchのキャッシュデータ（SDCache）に変換するツール。自作譜面をSwitch版で遊べるようにします。

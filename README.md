@@ -4,10 +4,6 @@
 
 ExeFS patches (`.pchtxt` / `.ips`) and a build script for **Taiko no Tatsujin: Rhythm Festival** on Nintendo Switch.
 
-## Related tool
-
-- [tja-to-switch-converter](https://github.com/shimi0403/tja-to-switch-converter) — converts TJA charts into Nintendo Switch bundle/SDCache format (parallelized). Handy for playing your own charts on Switch.
-
 ## Supported versions
 
 | Variant | Title ID | NSO Build ID |
@@ -32,3 +28,7 @@ ExeFS patches (`.pchtxt` / `.ips`) and a build script for **Taiko no Tatsujin: R
 
 1. **Atmosphere**: copy the `atmosphere` folder to the SD card root (`.ips` files per Build ID included, applied automatically).
 2. **IPSwitch**: copy the `switch` folder, then in the `.pchtxt` matching your version (`v<version>-<region>-shimix.pchtxt`) toggle sections between `@enabled` / `@disabled` to generate an `.ips`. Note: enable only one of the two title-jump features.
+
+## Related tool
+
+- [tja-to-switch-converter](https://github.com/shimi0403/tja-to-switch-converter) — converts TJA charts as DLC into Nintendo Switch cache data (SDCache), so you can play custom charts on Switch.
