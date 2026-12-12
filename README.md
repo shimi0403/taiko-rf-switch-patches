@@ -1,4 +1,4 @@
-# taiko-rf-switch-patches
+# shimix-taiko-patch
 
 [日本語](README.ja.md) | **English**
 
