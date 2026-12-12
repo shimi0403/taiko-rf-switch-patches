@@ -13,24 +13,22 @@ ExeFS patches (`.pchtxt` / `.ips`) and a build script for **Taiko no Tatsujin: R
 | US v7.0.0 | `01006B0016AD6000` | `3529F63D750C6ABD6363F2DB5A43AC36` |
 | ASIA v6.2.0 | `01002460135A4000` | `A32D8BD5E6D5DE22BE624934850DF843` |
 
-## Included patches
+## Features
 
-| ID | State | Description |
-|---|---|---|
-| `MusicPass` | enabled | Skips the Music Pass subscription-song unlock check |
-| `#1` | enabled | Offline only: single Don/Katsu counts as Big Don/Katsu |
-| `#2` | enabled | Skips boot screens (logos, warnings, BootMovie, FuriFuri explanation) |
-| `#3` | enabled | Skips result reward dialogs (reward granting and saving are preserved) |
-| `#4a` | enabled | Jump straight from title to the normal song select screen |
-| `#4b` | disabled | Jump straight from title to the Training Dojo (mutually exclusive with `#4a`) |
-| `#5` | enabled | Faster loading & transitions (deduped GC, skipped waits) |
-| `#6` | enabled | Fixes 2-player drum SE hard panning (centered) |
-| `#7` | enabled | Removes the save-data owned-song filter (shows all songs) |
+- Skips the Music Pass subscription-song unlock check
+- Offline only: single Don/Katsu counts as Big Don/Katsu
+- Skips boot screens (logos, warnings, BootMovie, FuriFuri explanation)
+- Skips result reward dialogs (reward granting and saving are preserved)
+- Jump straight from title to the normal song select screen
+- Jump straight from title to the Training Dojo (mutually exclusive with the song select jump)
+- Faster loading & transitions (deduped GC, skipped waits)
+- Fixes 2-player drum SE hard panning (centered)
+- Removes the save-data owned-song filter (shows all songs)
 
 ## Installation
 
 1. **Atmosphere**: copy the `atmosphere` folder to the SD card root (`.ips` files per Build ID included, applied automatically).
-2. **IPSwitch**: copy the `switch` folder, then in the `.pchtxt` matching your version (`v<version>-<region>-shimix.pchtxt`) toggle sections between `@enabled` / `@disabled` to generate an `.ips`. Note: enable only one of `#4a` / `#4b`.
+2. **IPSwitch**: copy the `switch` folder, then in the `.pchtxt` matching your version (`v<version>-<region>-shimix.pchtxt`) toggle sections between `@enabled` / `@disabled` to generate an `.ips`. Note: enable only one of the two title-jump features.
 
 ## Rebuilding & tests
 
