@@ -4,6 +4,10 @@
 
 ExeFS patches (`.pchtxt` / `.ips`) and a build script for **Taiko no Tatsujin: Rhythm Festival** on Nintendo Switch.
 
+## Related tool
+
+- [tja-to-switch-converter](https://github.com/shimi0403/tja-to-switch-converter) — converts TJA charts into Nintendo Switch bundle/SDCache format (parallelized). Handy for playing your own charts on Switch.
+
 ## Supported versions
 
 | Variant | Title ID | NSO Build ID |
